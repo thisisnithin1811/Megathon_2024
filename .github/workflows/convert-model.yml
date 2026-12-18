@@ -1,0 +1,24 @@
+name: Convert model for the web demo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - mobile_net_final.keras
+      - tools/convert_model.py
+      - .github/workflows/convert-model.yml
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "tensorflow==2.18.*"
+      - run: python tools/convert_model.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-model
+          path: web/model/
