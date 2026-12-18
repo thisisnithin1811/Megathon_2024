@@ -18,9 +18,20 @@ OUT = "web/model"
 os.makedirs(OUT, exist_ok=True)
 
 trained = keras.models.load_model("mobile_net_final.keras")
-# The saved Sequential model has no defined input; wrap it with an explicit 224x224x3 input.
-inputs = keras.Input(shape=(224, 224, 3), name="image")
-model = keras.Model(inputs, trained(inputs, training=False))
+# Rebuild the same architecture as the training notebook with an explicit input, then copy the
+# trained weights in (the saved Sequential model has no defined input, which export needs).
+base = keras.applications.MobileNetV2(weights=None, include_top=False, input_shape=(224, 224, 3))
+model = keras.Sequential([
+    keras.Input(shape=(224, 224, 3)),
+    base,
+    keras.layers.GlobalAveragePooling2D(),
+    keras.layers.Dense(128, activation="relu"),
+    keras.layers.Dropout(0.5),
+    keras.layers.Dense(3, activation="softmax"),
+])
+model.set_weights(trained.get_weights())
+_probe = np.random.default_rng(0).random((1, 224, 224, 3), dtype=np.float32)
+assert np.allclose(model.predict(_probe, verbose=0), trained.predict(_probe, verbose=0), atol=1e-5), "rebuild mismatch"
 model.summary()
 
 # Keras 3: export a SavedModel (weights frozen as constants), then convert that.
