@@ -20,13 +20,9 @@ os.makedirs(OUT, exist_ok=True)
 model = keras.models.load_model("mobile_net_final.keras")
 model.summary()
 
-@tf.function(input_signature=[tf.TensorSpec([1, 224, 224, 3], tf.float32)])
-def serve(x):
-    return model(x, training=False)
-
-
-# Keras 3 Sequential models need an explicit input signature for conversion.
-converter = tf.lite.TFLiteConverter.from_concrete_functions([serve.get_concrete_function()], model)
+# Keras 3: export a SavedModel (weights frozen as constants), then convert that.
+model.export("build/saved_model", format="tf_saved_model")
+converter = tf.lite.TFLiteConverter.from_saved_model("build/saved_model")
 converter.optimizations = [tf.lite.Optimize.DEFAULT]
 converter.target_spec.supported_types = [tf.float16]  # half the size, same accuracy
 tflite = converter.convert()
