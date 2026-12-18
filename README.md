@@ -1,6 +1,6 @@
 # Yoga pose classifier (Megathon 2024)
 
-Live demo: **https://megathon-2024.vercel.app** · runs entirely in the browser, nothing is uploaded.
+Live demo: **https://thisisnithin1811.github.io/Megathon_2024/** · runs entirely in the browser, nothing is uploaded.
 
 A team project from Megathon 2024 at IIIT Hyderabad, built on the Qualcomm Innovators Development Kit (QIDK) track.
 Original code by [@p-srujan-reddy](https://github.com/p-srujan-reddy) and team
@@ -22,7 +22,7 @@ Original code by [@p-srujan-reddy](https://github.com/p-srujan-reddy) and team
 | `dataset_image_with_pose/` | Skeleton-rendered dataset images |
 | `tools/convert_model.py` | Keras → TFLite (float16) conversion with a per-class check |
 | `.github/workflows/convert-model.yml` | Runs the conversion on GitHub Actions |
-| `web/` | Static in-browser demo (deployed on Vercel) |
+| `web/` | Static in-browser demo (deployed on GitHub Pages) |
 
 ## Web demo
 
