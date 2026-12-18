@@ -17,7 +17,10 @@ CLASSES = ["natrajasana", "utkatasana", "vrikshasana"]  # flow_from_directory or
 OUT = "web/model"
 os.makedirs(OUT, exist_ok=True)
 
-model = keras.models.load_model("mobile_net_final.keras")
+trained = keras.models.load_model("mobile_net_final.keras")
+# The saved Sequential model has no defined input; wrap it with an explicit 224x224x3 input.
+inputs = keras.Input(shape=(224, 224, 3), name="image")
+model = keras.Model(inputs, trained(inputs, training=False))
 model.summary()
 
 # Keras 3: export a SavedModel (weights frozen as constants), then convert that.
