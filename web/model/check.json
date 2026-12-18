@@ -1,0 +1,30 @@
+{
+  "classes": [
+    "natrajasana",
+    "utkatasana",
+    "vrikshasana"
+  ],
+  "input": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "per_class": {
+    "natrajasana": {
+      "images": 71,
+      "correct": 71
+    },
+    "utkatasana": {
+      "images": 71,
+      "correct": 70
+    },
+    "vrikshasana": {
+      "images": 54,
+      "correct": 54
+    }
+  },
+  "agreement": 196,
+  "total": 196,
+  "size_bytes": 4790420
+}
